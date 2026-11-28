@@ -1,0 +1,69 @@
+/*----------------------------------------------------------------------------*/
+/*                                                                            */
+/*    Module:       main.cpp                                                  */
+/*    Author:       tooy0                                                     */
+/*    Created:      6/9/2026, 4:58:06 PM                                      */
+/*    Description:  IQ2 project                                               */
+/*                                                                            */
+/*----------------------------------------------------------------------------*/
+#include "vex.h"
+#include "RobotConfig.h"
+#include "Drive.h"
+#include "HandArmAction.h"
+#include "AutoCode.h"
+
+using namespace vex;
+
+int TimeLimit()
+{
+    while (true)
+    {
+        if (ff)
+        {
+            if (Brain.Timer.value() > 61.5)
+            {
+                Brain.programStop();
+            }
+        }
+        wait(20, msec);
+    }
+    return 0;
+}
+
+int main()
+{
+    // start config
+    vexcodeInit();
+
+    // ============= start robot ================
+    // setup
+    hand.pumpOn();
+    DrivetrainLeft.setMaxTorque(100, pct);
+    DrivetrainRight.setMaxTorque(100, pct);
+    Arm.setMaxTorque(100.0, percent);
+    Arm.setVelocity(100.0, percent);
+    hand.retract(cylinder1);
+    Arm.spin(forward);
+    wait(0.5, seconds);
+    Arm.setMaxTorque(5.0, percent);
+    Arm.setStopping(hold);
+    Arm.stop();
+    wait(0.5, seconds);
+    Arm.setPosition(0.0, degrees);
+    LED.setColor(yellow);
+    goShoot();
+    // reload_Now = false;
+
+    // ============== action ==================
+    // event Button
+    Controller.ButtonFUp.pressed(Grab);
+    // Controller.ButtonFDown.pressed(Up_Arm);
+    Controller.ButtonRUp.pressed(goShoot);
+    // Controller.ButtonLUp.pressed(Start);
+
+    // task
+    vex::task driveTask(drive);
+    vex::task reloadAuto(AutoReload);
+    vex::task Grab(AutoGrab);
+    vex::task timeLimit(TimeLimit);
+}

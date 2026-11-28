@@ -1,0 +1,49 @@
+#include "vex.h"
+#include "RobotConfig.h"
+
+using namespace vex;
+
+vex::brain Brain;
+
+inertial BrainInertial = inertial();
+controller Controller = controller();
+
+motor DrivetrainLeft1 = motor(PORT1, false);
+motor DrivetrainLeft2 = motor(PORT6, false);
+motor_group DrivetrainLeft = motor_group(
+    DrivetrainLeft1,
+    DrivetrainLeft2
+);
+
+motor DrivetrainRight1 = motor(PORT7, true);
+motor DrivetrainRight2 = motor(PORT12, true);
+motor_group DrivetrainRight = motor_group(
+    DrivetrainRight1,
+    DrivetrainRight2
+);
+
+motor Arm = motor(PORT2, true);
+
+motor shoot = motor(PORT9, false);
+
+pneumatic hand = pneumatic(PORT10);
+
+touchled LED = touchled(PORT11);
+
+void initializeRandomSeed()
+{
+    wait(100, msec);
+
+    double xAxis = BrainInertial.acceleration(xaxis) * 1000;
+    double yAxis = BrainInertial.acceleration(yaxis) * 1000;
+    double zAxis = BrainInertial.acceleration(zaxis) * 1000;
+
+    int seed = int(xAxis + yAxis + zAxis);
+
+    srand(seed);
+}
+
+void vexcodeInit()
+{
+    initializeRandomSeed();
+}

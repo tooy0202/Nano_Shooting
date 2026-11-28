@@ -1,0 +1,16 @@
+#pragma once
+#include "vex.h"
+
+extern vex::brain Brain;
+
+extern vex::inertial BrainInertial;
+extern vex::controller Controller;
+
+extern vex::motor_group DrivetrainLeft;
+extern vex::motor_group DrivetrainRight;
+extern vex::motor Arm;
+extern vex::motor shoot;
+extern vex::pneumatic hand;
+extern vex::touchled LED;
+
+void vexcodeInit();
