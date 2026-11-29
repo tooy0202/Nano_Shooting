@@ -1,6 +1,7 @@
 #pragma once
 
 void Start();
+void Shootf();
 void goShoot();
 int AutoReload();
 int AutoGrab();

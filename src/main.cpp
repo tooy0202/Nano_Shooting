@@ -51,12 +51,19 @@ int main()
     wait(0.5, seconds);
     Arm.setPosition(0.0, degrees);
     LED.setColor(yellow);
-    goShoot();
+    // goShoot();
+    // ========= Reload ============
+    shoot.setVelocity(127, pct);
+    shoot.setMaxTorque(127, pct);
+    shoot.spin(forward);
+    wait(0.2,sec);
+    reload_Now = true;
+    // =============================
     // reload_Now = false;
 
     // ============== action ==================
     // event Button
-    Controller.ButtonFUp.pressed(Grab);
+    Controller.ButtonFUp.pressed(GrabNow);
     // Controller.ButtonFDown.pressed(Up_Arm);
     Controller.ButtonRUp.pressed(goShoot);
     // Controller.ButtonLUp.pressed(Start);

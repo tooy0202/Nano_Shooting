@@ -43,13 +43,98 @@ void Start()
     }
 }
 
-void goShoot()
+void Shootf()
 {
     shoot.setVelocity(127, pct);
     shoot.setMaxTorque(127, pct);
     shoot.spin(forward);
-    wait(0.2,sec);
+    wait(0.2, sec);
     reload_Now = true;
+}
+
+void goShoot()
+{   
+    Drive = false;
+    wait(0.1, sec);
+    //
+    setVelocityDrivetrain(100, 100);
+    DrivetrainLeft.spin(forward);
+    DrivetrainRight.spin(reverse);
+    // ========= set up start slow ===============
+    const double startDis = 400.0;
+    const double stopDis = 60.0;
+
+    const double minSpeed = 10.0;
+    const double maxSpeed = 100.0;
+    // ===========================================
+    wait(0.1, sec);
+
+    // ===========================================
+    // Start Smoothstep Loop
+    // ===========================================
+    while (true)
+    {
+        double Dis_GoShoot = sen.objectDistance(mm);
+
+        // ถึงระยะเป้าหมายแล้วออกจาก Loop
+        if (Dis_GoShoot <= stopDis)
+            break;
+
+        // Normalize ระยะ
+        double t = (Dis_GoShoot - stopDis) /
+                   (startDis - stopDis);
+
+        if (t > 1.0)
+            t = 1.0;
+
+        if (t < 0.0)
+            t = 0.0;
+
+        // Smoothstep
+        double smooth = t * t * (3.0 - 2.0 * t);
+
+        // คำนวณความเร็วหลัก
+        double currentSpeed =
+            minSpeed + (maxSpeed - minSpeed) * smooth;
+
+        // ปรับความเร็วซ้ายและขวา
+        double leftSpeed = currentSpeed;
+        double rightSpeed = currentSpeed;
+
+        // จำกัดความเร็ว
+        if (leftSpeed < 0)
+            leftSpeed = 0;
+
+        if (rightSpeed > 127)
+            rightSpeed = 127;
+
+        // สั่งความเร็ว
+        setVelocityDrivetrain(leftSpeed, rightSpeed);
+
+        // สั่งถอยหลัง
+        DrivetrainLeft.spin(reverse);
+        DrivetrainRight.spin(reverse);
+
+        wait(10, msec);
+    }
+    // exit loop
+    Stop_And_SetStop_Drivetrain(brake);
+    wait(0.1, sec);
+    Stop_And_SetStop_Drivetrain(coast);
+    // ============== ชิดคาน ================
+    setVelocityDrivetrain(100, 100);
+    DrivetrainLeft.spin(reverse);
+    DrivetrainRight.spin(reverse);
+    // ============== shoot =================
+    Shootf();
+    DrivetrainLeft.spin(forward);
+    DrivetrainRight.spin(reverse);
+    wait(0.1, sec);
+    Stop_And_SetStop_Drivetrain(brake);
+    wait(0.1, sec);
+    Stop_And_SetStop_Drivetrain(coast);
+    // ============== end ==================
+    Drive = true;
 }
 
 int AutoReload()

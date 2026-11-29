@@ -6,6 +6,10 @@
 
 using namespace vex;
 
+void GrabNow(){
+    grab_Now = true;
+}
+
 void Grab()
 {
     Arm.setMaxTorque(100, pct);

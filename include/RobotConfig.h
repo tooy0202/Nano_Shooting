@@ -12,5 +12,8 @@ extern vex::motor Arm;
 extern vex::motor shoot;
 extern vex::pneumatic hand;
 extern vex::touchled LED;
+extern vex::distance sen;
 
 void vexcodeInit();
+void setVelocityDrivetrain(double D_left, double D_right);
+void Stop_And_SetStop_Drivetrain(vex::brakeType mode);
