@@ -94,8 +94,7 @@ void goShoot()
         double smooth = t * t * (3.0 - 2.0 * t);
 
         // คำนวณความเร็วหลัก
-        double currentSpeed =
-            minSpeed + (maxSpeed - minSpeed) * smooth;
+        double currentSpeed = minSpeed + (maxSpeed - minSpeed) * smooth;
 
         // ปรับความเร็วซ้ายและขวา
         double leftSpeed = currentSpeed;
