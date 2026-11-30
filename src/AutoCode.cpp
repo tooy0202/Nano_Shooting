@@ -53,7 +53,7 @@ void Shootf()
 }
 
 void goShoot()
-{   
+{
     Drive = false;
     wait(0.1, sec);
     //
@@ -61,10 +61,10 @@ void goShoot()
     DrivetrainLeft.spin(forward);
     DrivetrainRight.spin(reverse);
     // ========= set up start slow ===============
-    const double startDis = 400.0;
-    const double stopDis = 60.0;
+    const double startDis = 500.0;
+    const double stopDis = 80.0;
 
-    const double minSpeed = 10.0;
+    const double minSpeed = 20.0;
     const double maxSpeed = 100.0;
     // ===========================================
     wait(0.1, sec);
@@ -117,18 +117,24 @@ void goShoot()
         wait(10, msec);
     }
     // exit loop
-    Stop_And_SetStop_Drivetrain(brake);
-    wait(0.1, sec);
-    Stop_And_SetStop_Drivetrain(coast);
+    Stop_And_SetStop_Drivetrain(hold);
+    // wait(0.1, sec);
+    // Stop_And_SetStop_Drivetrain(coast);
+    // wait(0.35, sec);
     // ============== ชิดคาน ================
     setVelocityDrivetrain(100, 100);
     DrivetrainLeft.spin(reverse);
     DrivetrainRight.spin(reverse);
-    // ============== shoot =================
+    wait(0.3, sec);
+    // ============== shoot ===================
+
     Shootf();
     DrivetrainLeft.spin(forward);
-    DrivetrainRight.spin(reverse);
+    DrivetrainRight.spin(forward);
     wait(0.1, sec);
+    DrivetrainLeft.spin(reverse);
+    DrivetrainRight.spin(forward);
+    wait(0.2, sec);
     Stop_And_SetStop_Drivetrain(brake);
     wait(0.1, sec);
     Stop_And_SetStop_Drivetrain(coast);
