@@ -9,28 +9,30 @@ inertial BrainInertial = inertial();
 controller Controller = controller();
 
 motor DrivetrainLeft1 = motor(PORT1, false);
-motor DrivetrainLeft2 = motor(PORT6, false);
+motor DrivetrainLeft2 = motor(PORT7, false);
 motor_group DrivetrainLeft = motor_group(
     DrivetrainLeft1,
     DrivetrainLeft2
 );
 
-motor DrivetrainRight1 = motor(PORT7, true);
+motor DrivetrainRight1 = motor(PORT6, true);
 motor DrivetrainRight2 = motor(PORT12, true);
 motor_group DrivetrainRight = motor_group(
     DrivetrainRight1,
     DrivetrainRight2
 );
 
-motor Arm = motor(PORT2, true);
+motor Arm = motor(PORT3, false);
 
-motor shoot = motor(PORT9, false);
+motor shoot = motor(PORT9, true);
 
 pneumatic hand = pneumatic(PORT10);
 
-touchled LED = touchled(PORT11);
+touchled LED = touchled(PORT4);
 
-distance sen = distance(PORT5);
+distance sen = distance(PORT2);
+
+distance senFont = distance(PORT5);
 
 void initializeRandomSeed()
 {

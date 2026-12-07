@@ -12,9 +12,9 @@ void GrabNow(){
 
 void Grab()
 {
+    hand.extend(cylinder1);
     Arm.setMaxTorque(100, pct);
     Arm.setVelocity(100, pct);
-    hand.extend(cylinder1);
     wait(0.15, seconds);
     Arm.spin(reverse);
     wait(0.2, seconds);
@@ -23,12 +23,13 @@ void Grab()
         // wait
     }
     int WaitTime = 0;
-    while (fabs(Arm.velocity(pct)) > 5 && WaitTime <= 200)
+    while (fabs(Arm.velocity(pct)) > 5 && WaitTime <= 240)
     {
         // wait
+        WaitTime += 10;
         wait(10, msec);
     }
-    Arm.stop(coast);
+    //Arm.stop(coast);
     hand.retract(cylinder1);
     wait(0.2, seconds);
     Arm.spin(forward);
@@ -38,9 +39,10 @@ void Grab()
     //     // wait
     // }
     WaitTime = 0;
-    while (fabs(Arm.velocity(pct)) > 5 && WaitTime <= 300)
+    while (fabs(Arm.velocity(pct)) > 5 && WaitTime <= 450)
     {
         // wait
+        WaitTime += 10;
         wait(10, msec);
     }
     wait(50, msec);

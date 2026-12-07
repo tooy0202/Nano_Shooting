@@ -13,6 +13,7 @@ extern vex::motor shoot;
 extern vex::pneumatic hand;
 extern vex::touchled LED;
 extern vex::distance sen;
+extern vex::distance senFont;
 
 void vexcodeInit();
 void setVelocityDrivetrain(double D_left, double D_right);

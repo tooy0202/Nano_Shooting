@@ -16,7 +16,7 @@ int drive()
         {
             turn = ((Controller.AxisB.position() * Controller.AxisB.position()) *
                     (Controller.AxisB.position() * 0.0001)) *
-                   1.0;
+                   0.8;
 
             double speedLeft = ((Controller.AxisA.position() * Controller.AxisA.position()) *
                                 (Controller.AxisA.position() * 0.0001)) +

@@ -44,7 +44,7 @@ int main()
     Arm.setVelocity(100.0, percent);
     hand.retract(cylinder1);
     Arm.spin(forward);
-    wait(0.5, seconds);
+    wait(1, seconds);
     Arm.setMaxTorque(5.0, percent);
     Arm.setStopping(hold);
     Arm.stop();
@@ -58,19 +58,25 @@ int main()
     shoot.spin(forward);
     wait(0.2,sec);
     reload_Now = true;
+    wait(1, seconds);
+    Arm.spin(reverse);
+    wait(0.5, seconds);
+    Arm.stop(brake);
     // =============================
     // reload_Now = false;
 
     // ============== action ==================
     // event Button
     Controller.ButtonFUp.pressed(GrabNow);
-    // Controller.ButtonFDown.pressed(Up_Arm);
+    Controller.ButtonEDown.pressed(Shootf);
     Controller.ButtonRUp.pressed(goShoot);
-    // Controller.ButtonLUp.pressed(Start);
+    Controller.ButtonLUp.pressed(Start);
+    Controller.ButtonRDown.pressed(shootAutoNOpp);
 
     // task
     vex::task driveTask(drive);
     vex::task reloadAuto(AutoReload);
     vex::task Grab(AutoGrab);
     vex::task timeLimit(TimeLimit);
+    vex::task disfront(distanceDisFront);
 }

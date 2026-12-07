@@ -3,6 +3,8 @@
 void Start();
 void Shootf();
 void goShoot();
+void shootAutoNOpp();
+int distanceDisFront();
 int AutoReload();
 int AutoGrab();
 

@@ -5,8 +5,11 @@
 
 using namespace vex;
 
+double disfrontMM = 0.0;
+
 bool ff = false;
 bool reload_Now, grab_Now = false;
+bool shoot_Now = false;
 
 void Reload()
 {
@@ -26,23 +29,6 @@ void Reload()
     // shoot.stop();
 }
 
-void Start()
-{
-    if (!ff)
-    {
-        Drive = false;
-        Brain.Timer.reset();
-        wait(0.2, seconds);
-        DrivetrainLeft.setVelocity(100.0, percent);
-        DrivetrainRight.setVelocity(100.0, percent);
-        DrivetrainLeft.spinFor(reverse, 80, degrees, false);
-        DrivetrainRight.spinFor(forward, 80, degrees, true);
-        wait(0.15, seconds);
-        Drive = true;
-        ff = true;
-    }
-}
-
 void Shootf()
 {
     shoot.setVelocity(127, pct);
@@ -56,18 +42,35 @@ void goShoot()
 {
     Drive = false;
     wait(0.1, sec);
-    //
-    setVelocityDrivetrain(100, 100);
-    DrivetrainLeft.spin(forward);
-    DrivetrainRight.spin(reverse);
+    LED.setColor(yellow);
+    // setVelocityDrivetrain(100, 100);
+    // DrivetrainLeft.spin(reverse);
+    // DrivetrainRight.spin(reverse);
+    // //
+    // wait(0.1, sec);
+    DrivetrainLeft.setMaxTorque(100, pct);
+    DrivetrainRight.setMaxTorque(100, pct);
+    // if (shoot_Now)
+    // {
+    //     setVelocityDrivetrain(100, 100);
+    //     DrivetrainLeft.spin(reverse);
+    //     DrivetrainRight.spin(reverse);
+    // }
+    // else
+    // {
+        setVelocityDrivetrain(100, 100);
+        DrivetrainLeft.spin(reverse);
+        DrivetrainRight.spin(reverse);
+    // }
     // ========= set up start slow ===============
-    const double startDis = 500.0;
+    const double startDis = 400.0;
     const double stopDis = 80.0;
 
     const double minSpeed = 20.0;
     const double maxSpeed = 100.0;
     // ===========================================
-    wait(0.1, sec);
+    wait(0.15, sec);
+    setVelocityDrivetrain(100, 100);
 
     // ===========================================
     // Start Smoothstep Loop
@@ -117,29 +120,89 @@ void goShoot()
         wait(10, msec);
     }
     // exit loop
-    Stop_And_SetStop_Drivetrain(hold);
+    // Stop_And_SetStop_Drivetrain(hold);
     // wait(0.1, sec);
-    // Stop_And_SetStop_Drivetrain(coast);
+    Stop_And_SetStop_Drivetrain(coast);
     // wait(0.35, sec);
     // ============== ชิดคาน ================
-    setVelocityDrivetrain(100, 100);
+    setVelocityDrivetrain(40, 100);
     DrivetrainLeft.spin(reverse);
     DrivetrainRight.spin(reverse);
     wait(0.3, sec);
+    while (fabs(DrivetrainLeft.velocity(pct)) > 0 && fabs(DrivetrainRight.velocity(pct)) > 0)
+    {
+        /* code */
+        wait(20, msec);
+    }
     // ============== shoot ===================
-
     Shootf();
-    DrivetrainLeft.spin(forward);
-    DrivetrainRight.spin(forward);
-    wait(0.1, sec);
-    DrivetrainLeft.spin(reverse);
-    DrivetrainRight.spin(forward);
+    // ============== endshoot ====================
+    setVelocityDrivetrain(100, 100);
+    if (shoot_Now)
+    {
+        DrivetrainLeft.spin(reverse);
+        DrivetrainRight.spin(forward);
+        wait(0.1, sec);
+    }
+    else
+    {
+        DrivetrainLeft.spin(forward);
+        DrivetrainRight.spin(forward);
+    }
     wait(0.2, sec);
-    Stop_And_SetStop_Drivetrain(brake);
-    wait(0.1, sec);
+    // Stop_And_SetStop_Drivetrain(brake);
     Stop_And_SetStop_Drivetrain(coast);
+    LED.setColor(black);
     // ============== end ==================
     Drive = true;
+}
+
+void shootAutoNOpp()
+{
+    LED.setColor(blue);
+    shoot_Now = true;
+    while (disfrontMM > 380)
+    {
+        /* code */
+        wait(5, msec);
+    }
+    LED.setColor(red);
+    Drive = false;
+    wait(0.1, sec);
+    Stop_And_SetStop_Drivetrain(coast);
+    wait(0.15, sec);
+    DrivetrainLeft.setMaxTorque(100, pct);
+    DrivetrainRight.setMaxTorque(100, pct);
+    setVelocityDrivetrain(15, 15);
+    DrivetrainLeft.spin(forward);
+    DrivetrainRight.spin(forward);
+    wait(0.2, sec);
+    while (disfrontMM > 140)
+    {
+        wait(5, msec);
+    }
+    GrabNow();
+    wait(0.1, sec);
+    setVelocityDrivetrain(30, 40);
+    DrivetrainLeft.spin(reverse);
+    DrivetrainRight.spin(reverse);
+    wait(0.1, sec);
+    goShoot();
+    shoot_Now = false;
+    LED.setColor(black);
+    DrivetrainLeft.setMaxTorque(100, pct);
+    DrivetrainRight.setMaxTorque(100, pct);
+    Stop_And_SetStop_Drivetrain(coast);
+    Drive = true;
+}
+
+int distanceDisFront()
+{
+    while (true)
+    {
+        disfrontMM = senFont.objectDistance(mm);
+        wait(5, msec);
+    }
 }
 
 int AutoReload()
@@ -168,4 +231,22 @@ int AutoGrab()
         wait(20, msec);
     }
     return 0;
+}
+
+void Start()
+{
+    if (!ff)
+    {
+        Drive = false;
+        Brain.Timer.reset();
+        wait(0.1, seconds);
+        setVelocityDrivetrain(25, 25);
+        grab_Now = true;
+        DrivetrainLeft.spin(reverse);
+        DrivetrainRight.spin(reverse);
+        wait(0.8, seconds);
+        Shootf();
+        Drive = true;
+        ff = true;
+    }
 }
