@@ -5,7 +5,9 @@
 
 using namespace vex;
 
-double turn = 0;
+double PowerTurn = 0;
+double MaxTurn = 1;
+double Maxspeed = 1;
 bool Drive = true;
 
 int drive()
@@ -14,30 +16,44 @@ int drive()
     {
         if (Drive)
         {
-            turn = ((Controller.AxisB.position() * Controller.AxisB.position()) *
-                    (Controller.AxisB.position() * 0.0001)) *
-                   0.8;
+            // =========================
+            // AxisA + AxisB : ขับปกติ
+            // =========================
+            PowerTurn = ((Controller.AxisB.position() *
+                          Controller.AxisB.position()) *
+                         (Controller.AxisB.position() * 0.0001)) *
+                        MaxTurn;
 
-            double speedLeft = ((Controller.AxisA.position() * Controller.AxisA.position()) *
-                                (Controller.AxisA.position() * 0.0001)) +
-                               turn;
-            double speedRight = ((Controller.AxisA.position() * Controller.AxisA.position()) *
-                                 (Controller.AxisA.position() * 0.0001)) -
-                                turn;
+            double speedLeft =
+                (((Controller.AxisA.position() *
+                   Controller.AxisA.position()) *
+                  (Controller.AxisA.position() * 0.0001)) +
+                 PowerTurn) *
+                Maxspeed;
+
+            double speedRight =
+                (((Controller.AxisA.position() *
+                   Controller.AxisA.position()) *
+                  (Controller.AxisA.position() * 0.0001)) -
+                 PowerTurn) *
+                Maxspeed;
 
             if (abs(Controller.AxisA.position()) >= 5 ||
                 abs(Controller.AxisB.position()) >= 5)
             {
-                DrivetrainLeft.spin(forward, speedLeft * 1, pct);
-                DrivetrainRight.spin(forward, speedRight * 1, pct);
+                DrivetrainLeft.spin(forward, speedLeft, pct);
+                DrivetrainRight.spin(forward, speedRight, pct);
             }
             else
             {
+                DrivetrainLeft.setStopping(coast);
+                DrivetrainRight.setStopping(coast);
                 DrivetrainLeft.stop();
                 DrivetrainRight.stop();
             }
         }
         task::sleep(10);
     }
+
     return 0;
 }

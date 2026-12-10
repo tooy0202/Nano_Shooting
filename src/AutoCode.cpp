@@ -50,18 +50,9 @@ void goShoot()
     // wait(0.1, sec);
     DrivetrainLeft.setMaxTorque(100, pct);
     DrivetrainRight.setMaxTorque(100, pct);
-    // if (shoot_Now)
-    // {
-    //     setVelocityDrivetrain(100, 100);
-    //     DrivetrainLeft.spin(reverse);
-    //     DrivetrainRight.spin(reverse);
-    // }
-    // else
-    // {
-        setVelocityDrivetrain(100, 100);
-        DrivetrainLeft.spin(reverse);
-        DrivetrainRight.spin(reverse);
-    // }
+    setVelocityDrivetrain(90, 100);
+    DrivetrainLeft.spin(reverse);
+    DrivetrainRight.spin(reverse);
     // ========= set up start slow ===============
     const double startDis = 400.0;
     const double stopDis = 80.0;
@@ -69,15 +60,17 @@ void goShoot()
     const double minSpeed = 20.0;
     const double maxSpeed = 100.0;
     // ===========================================
-    wait(0.15, sec);
-    setVelocityDrivetrain(100, 100);
+    // wait(0.15, sec);
+    // setVelocityDrivetrain(90, 100);
 
     // ===========================================
     // Start Smoothstep Loop
     // ===========================================
+    double Dis_GoShoot = sen.objectDistance(mm);
+
     while (true)
     {
-        double Dis_GoShoot = sen.objectDistance(mm);
+        Dis_GoShoot = sen.objectDistance(mm);
 
         // ถึงระยะเป้าหมายแล้วออกจาก Loop
         if (Dis_GoShoot <= stopDis)
@@ -111,7 +104,7 @@ void goShoot()
             rightSpeed = 127;
 
         // สั่งความเร็ว
-        setVelocityDrivetrain(leftSpeed, rightSpeed);
+        setVelocityDrivetrain(leftSpeed * 0.95, rightSpeed);
 
         // สั่งถอยหลัง
         DrivetrainLeft.spin(reverse);
@@ -120,12 +113,8 @@ void goShoot()
         wait(10, msec);
     }
     // exit loop
-    // Stop_And_SetStop_Drivetrain(hold);
-    // wait(0.1, sec);
-    Stop_And_SetStop_Drivetrain(coast);
-    // wait(0.35, sec);
     // ============== ชิดคาน ================
-    setVelocityDrivetrain(40, 100);
+    setVelocityDrivetrain(40, 60);
     DrivetrainLeft.spin(reverse);
     DrivetrainRight.spin(reverse);
     wait(0.3, sec);
@@ -138,18 +127,9 @@ void goShoot()
     Shootf();
     // ============== endshoot ====================
     setVelocityDrivetrain(100, 100);
-    if (shoot_Now)
-    {
-        DrivetrainLeft.spin(reverse);
-        DrivetrainRight.spin(forward);
-        wait(0.1, sec);
-    }
-    else
-    {
-        DrivetrainLeft.spin(forward);
-        DrivetrainRight.spin(forward);
-    }
-    wait(0.2, sec);
+    DrivetrainLeft.spin(reverse);
+    DrivetrainRight.spin(forward);
+    wait(0.3, sec);
     // Stop_And_SetStop_Drivetrain(brake);
     Stop_And_SetStop_Drivetrain(coast);
     LED.setColor(black);
@@ -157,37 +137,107 @@ void goShoot()
     Drive = true;
 }
 
+// void shootAutoNOpp()
+// {
+//     LED.setColor(blue);
+//     shoot_Now = true;
+//     while (disfrontMM > 380)
+//     {
+//         /* code */
+//         wait(5, msec);
+//     }
+//     LED.setColor(red);
+//     Drive = false;
+//     wait(0.1, sec);
+//     Stop_And_SetStop_Drivetrain(coast);
+//     wait(0.15, sec);
+//     DrivetrainLeft.setMaxTorque(100, pct);
+//     DrivetrainRight.setMaxTorque(100, pct);
+//     setVelocityDrivetrain(15, 15);
+//     DrivetrainLeft.spin(forward);
+//     DrivetrainRight.spin(forward);
+//     wait(0.2, sec);
+//     while (disfrontMM > 140)
+//     {
+//         wait(5, msec);
+//     }
+//     GrabNow();
+//     wait(0.1, sec);
+//     setVelocityDrivetrain(30, 40);
+//     DrivetrainLeft.spin(reverse);
+//     DrivetrainRight.spin(reverse);
+//     wait(0.1, sec);
+//     goShoot();
+//     shoot_Now = false;
+//     LED.setColor(black);
+//     DrivetrainLeft.setMaxTorque(100, pct);
+//     DrivetrainRight.setMaxTorque(100, pct);
+//     Stop_And_SetStop_Drivetrain(coast);
+//     Drive = true;
+// }
+
 void shootAutoNOpp()
 {
+    const double takeoverMM = 380.0;
+    const double slowMM = 230.0;
+    const double grabMM = 140.0;
+    const double fastSpeed = 25.0;
+    const double grabSpeed = 15.0;
+
     LED.setColor(blue);
     shoot_Now = true;
-    while (disfrontMM > 380)
+
+    // คนขับพาหุ่นเข้ามาจนถึงระยะที่ระบบออโต้รับช่วง
+    while (disfrontMM > takeoverMM)
     {
-        /* code */
         wait(5, msec);
     }
+
     LED.setColor(red);
     Drive = false;
-    wait(0.1, sec);
+    wait(70, msec); // ลูปขับมือทำงานทุก 10 ms
     Stop_And_SetStop_Drivetrain(coast);
-    wait(0.15, sec);
+    wait(80, msec);
+
     DrivetrainLeft.setMaxTorque(100, pct);
     DrivetrainRight.setMaxTorque(100, pct);
-    setVelocityDrivetrain(15, 15);
-    DrivetrainLeft.spin(forward);
-    DrivetrainRight.spin(forward);
-    wait(0.2, sec);
-    while (disfrontMM > 140)
+
+    // เร่งเฉพาะตอนที่ยังอยู่ห่างจากลูก
+    if (disfrontMM > slowMM)
     {
-        wait(5, msec);
+        setVelocityDrivetrain(fastSpeed, fastSpeed);
+        DrivetrainLeft.spin(forward);
+        DrivetrainRight.spin(forward);
+
+        while (disfrontMM > slowMM)
+        {
+            wait(5, msec);
+        }
     }
+
+    // เข้าช่วงจับด้วยความเร็วเดิม
+    if (disfrontMM > grabMM)
+    {
+        setVelocityDrivetrain(grabSpeed, grabSpeed);
+        DrivetrainLeft.spin(forward);
+        DrivetrainRight.spin(forward);
+
+        while (disfrontMM > grabMM)
+        {
+            wait(5, msec);
+        }
+    }
+
     GrabNow();
-    wait(0.1, sec);
+    wait(100, msec);
+
     setVelocityDrivetrain(30, 40);
     DrivetrainLeft.spin(reverse);
     DrivetrainRight.spin(reverse);
-    wait(0.1, sec);
+    wait(100, msec);
+
     goShoot();
+
     shoot_Now = false;
     LED.setColor(black);
     DrivetrainLeft.setMaxTorque(100, pct);
