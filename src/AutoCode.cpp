@@ -43,6 +43,10 @@ void goShoot()
     Drive = false;
     wait(0.1, sec);
     LED.setColor(yellow);
+    setVelocityDrivetrain(100, 100);
+    DrivetrainLeft.spin(forward);
+    DrivetrainRight.spin(reverse);
+    wait(60, msec);
     // setVelocityDrivetrain(100, 100);
     // DrivetrainLeft.spin(reverse);
     // DrivetrainRight.spin(reverse);
@@ -178,11 +182,11 @@ void goShoot()
 
 void shootAutoNOpp()
 {
-    const double takeoverMM = 380.0;
-    const double slowMM = 230.0;
-    const double grabMM = 140.0;
-    const double fastSpeed = 25.0;
-    const double grabSpeed = 15.0;
+    const double takeoverMM = 300.0;
+    const double slowMM = 260.0;
+    const double grabMM = 200.0;
+    const double fastSpeed = 60.0;
+    const double grabSpeed = 24.5;
 
     LED.setColor(blue);
     shoot_Now = true;
@@ -211,30 +215,34 @@ void shootAutoNOpp()
 
         while (disfrontMM > slowMM)
         {
-            wait(5, msec);
+            wait(4, msec);
         }
+        LED.setColor(green);
     }
-
+ 
     // เข้าช่วงจับด้วยความเร็วเดิม
     if (disfrontMM > grabMM)
     {
         setVelocityDrivetrain(grabSpeed, grabSpeed);
         DrivetrainLeft.spin(forward);
         DrivetrainRight.spin(forward);
+        
 
         while (disfrontMM > grabMM)
         {
-            wait(5, msec);
+            wait(3, msec);
         }
+        LED.setColor(purple);
     }
 
     GrabNow();
     wait(100, msec);
+    
 
-    setVelocityDrivetrain(30, 40);
-    DrivetrainLeft.spin(reverse);
-    DrivetrainRight.spin(reverse);
-    wait(100, msec);
+    // setVelocityDrivetrain(30, 40);
+    // DrivetrainLeft.spin(reverse);
+    // DrivetrainRight.spin(reverse);
+    // wait(100, msec);
 
     goShoot();
 

@@ -15,7 +15,7 @@ void Grab()
     hand.extend(cylinder1);
     Arm.setMaxTorque(100, pct);
     Arm.setVelocity(100, pct);
-    wait(0.15, seconds);
+    wait(0.1, seconds);
     Arm.spin(reverse);
     wait(0.2, seconds);
     while (fabs(Arm.position(degrees)) < 150)
