@@ -20,7 +20,7 @@ int TimeLimit()
     {
         if (ff)
         {
-            if (Brain.Timer.value() > 61.5)
+            if (Brain.Timer.value() > 60.5)
             {
                 Brain.programStop();
             }
