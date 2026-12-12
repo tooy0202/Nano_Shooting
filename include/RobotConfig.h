@@ -16,5 +16,3 @@ extern vex::distance sen;
 extern vex::distance senFont;
 
 void vexcodeInit();
-void setVelocityDrivetrain(double D_left, double D_right);
-void Stop_And_SetStop_Drivetrain(vex::brakeType mode);

@@ -11,6 +11,19 @@ bool ff = false;
 bool reload_Now, grab_Now = false;
 bool shoot_Now = false;
 
+void setVelocityDrivetrain(double D_left, double D_right){
+    DrivetrainLeft.setVelocity(D_left, pct);
+    DrivetrainRight.setVelocity(D_right, pct);
+}
+
+void Stop_And_SetStop_Drivetrain(vex::brakeType mode)
+{
+    DrivetrainLeft.setStopping(mode);
+    DrivetrainRight.setStopping(mode);
+    DrivetrainLeft.stop();
+    DrivetrainRight.stop();
+}
+
 void Reload()
 {
     shoot.setVelocity(127, pct);
@@ -43,20 +56,22 @@ void goShoot()
     Drive = false;
     wait(75, msec);
     LED.setColor(yellow);
+    double pwdOfauto = 1;
     if (!shoot_Now)
     {
         Stop_And_SetStop_Drivetrain(brake);
         setVelocityDrivetrain(50, 100);
         DrivetrainLeft.spin(reverse);
         DrivetrainRight.spin(reverse);
-        wait(250, msec);
+        wait(350, msec);
     }
     else
     {
-        setVelocityDrivetrain(80, 100);
+        setVelocityDrivetrain(90, 100);
         DrivetrainLeft.spin(reverse);
         DrivetrainRight.spin(reverse);
         wait(150, msec);
+        pwdOfauto = 0.95;
     }
     // setVelocityDrivetrain(100, 100);
     // DrivetrainLeft.spin(reverse);
@@ -70,9 +85,9 @@ void goShoot()
     DrivetrainRight.spin(reverse);
     // ========= set up start slow ===============
     const double startDis = 400.0;
-    const double stopDis = 80.0;
+    const double stopDis = 90.0;
 
-    const double minSpeed = 20.0;
+    const double minSpeed = 25.0;
     const double maxSpeed = 100.0;
     // ===========================================
     // wait(0.15, sec);
@@ -119,7 +134,7 @@ void goShoot()
             rightSpeed = 127;
 
         // สั่งความเร็ว
-        setVelocityDrivetrain(leftSpeed, rightSpeed);
+        setVelocityDrivetrain(leftSpeed * pwdOfauto, rightSpeed);
 
         // สั่งถอยหลัง
         DrivetrainLeft.spin(reverse);
@@ -129,22 +144,73 @@ void goShoot()
     }
     // exit loop
     // ============== ชิดคาน ================
-    // setVelocityDrivetrain(70, 80);
+    setVelocityDrivetrain(100, 100);
+    DrivetrainLeft.spin(reverse);
+    DrivetrainRight.spin(reverse);
+    int leftStoppedCount = 0;
+    int rightStoppedCount = 0;
+    wait(0.2, sec);
+    while (leftStoppedCount < 2 ||
+           rightStoppedCount < 2)
+    {
+        wait(20, msec);
+
+        if (leftStoppedCount < 2)
+        {
+            if (fabs(DrivetrainLeft.velocity(pct)) <= 1)
+                ++leftStoppedCount;
+            else
+                leftStoppedCount = 0;
+
+            if (leftStoppedCount == 2)
+            {
+                DrivetrainLeft.setStopping(brake);
+                DrivetrainLeft.stop();
+            }
+        }
+
+        if (rightStoppedCount < 2)
+        {
+            if (fabs(DrivetrainRight.velocity(pct)) <= 1)
+                ++rightStoppedCount;
+            else
+                rightStoppedCount = 0;
+
+            if (rightStoppedCount == 2)
+            {
+                DrivetrainRight.setStopping(brake);
+                DrivetrainRight.stop();
+            }
+        }
+    }
+    // setVelocityDrivetrain(100, 100);
     // DrivetrainLeft.spin(reverse);
     // DrivetrainRight.spin(reverse);
-    // wait(0.2, sec);
-    while (fabs(DrivetrainLeft.velocity(pct)) > 0 && fabs(DrivetrainRight.velocity(pct)) > 0)
-    {
-        /* code */
-        wait(20, msec);
-    }
     // ============== shoot ===================
     Shootf();
     // ============== endshoot ====================
-    setVelocityDrivetrain(100, 100);
-    DrivetrainLeft.spin(reverse);
-    DrivetrainRight.spin(forward);
-    wait(0.3, sec);
+    if (!shoot_Now)
+    {
+        setVelocityDrivetrain(100, 100);
+        DrivetrainLeft.spin(forward);
+        DrivetrainRight.spin(forward);
+        wait(0.1, sec);
+        setVelocityDrivetrain(100, 100);
+        DrivetrainLeft.spin(reverse);
+        DrivetrainRight.spin(forward);
+        wait(0.08, sec);
+    }
+    else
+    {
+        setVelocityDrivetrain(100, 100);
+        DrivetrainLeft.spin(forward);
+        DrivetrainRight.spin(forward);
+        wait(0.2, sec);
+        setVelocityDrivetrain(100, 100);
+        DrivetrainLeft.spin(reverse);
+        DrivetrainRight.spin(forward);
+        wait(0.2, sec);
+    }
     // Stop_And_SetStop_Drivetrain(brake);
     Stop_And_SetStop_Drivetrain(coast);
     LED.setColor(black);
@@ -152,49 +218,152 @@ void goShoot()
     Drive = true;
 }
 
-// void shootAutoNOpp()
+// void goShoot2()
 // {
-//     LED.setColor(blue);
-//     shoot_Now = true;
-//     while (disfrontMM > 380)
-//     {
-//         /* code */
-//         wait(5, msec);
-//     }
-//     LED.setColor(red);
-//     Drive = false;
-//     wait(0.1, sec);
-//     Stop_And_SetStop_Drivetrain(coast);
-//     wait(0.15, sec);
+//     LED.setColor(yellow);
+//     double pwdOfauto = 1;
+//     setVelocityDrivetrain(95, 100);
+//     DrivetrainLeft.spin(reverse);
+//     DrivetrainRight.spin(reverse);
+//     // wait(150, msec);
+
+//     // setVelocityDrivetrain(100, 100);
+//     // DrivetrainLeft.spin(reverse);
+//     // DrivetrainRight.spin(reverse);
+//     // //
+//     // wait(0.1, sec);
 //     DrivetrainLeft.setMaxTorque(100, pct);
 //     DrivetrainRight.setMaxTorque(100, pct);
-//     setVelocityDrivetrain(15, 15);
+//     setVelocityDrivetrain(100, 100);
+//     DrivetrainLeft.spin(reverse);
+//     DrivetrainRight.spin(reverse);
+//     // ========= set up start slow ===============
+//     const double startDis = 400.0;
+//     const double stopDis = 85.0;
+
+//     const double minSpeed = 25.0;
+//     const double maxSpeed = 100.0;
+//     // ===========================================
+//     // wait(0.15, sec);
+//     // setVelocityDrivetrain(90, 100);
+
+//     // ===========================================
+//     // Start Smoothstep Loop
+//     // ===========================================
+//     double Dis_GoShoot = sen.objectDistance(mm);
+
+//     while (true)
+//     {
+//         Dis_GoShoot = sen.objectDistance(mm);
+
+//         // ถึงระยะเป้าหมายแล้วออกจาก Loop
+//         if (Dis_GoShoot <= stopDis)
+//             break;
+
+//         // Normalize ระยะ
+//         double t = (Dis_GoShoot - stopDis) /
+//                    (startDis - stopDis);
+
+//         if (t > 1.0)
+//             t = 1.0;
+
+//         if (t < 0.0)
+//             t = 0.0;
+
+//         // Smoothstep
+//         double smooth = t * t * (3.0 - 2.0 * t);
+
+//         // คำนวณความเร็วหลัก
+//         double currentSpeed = minSpeed + (maxSpeed - minSpeed) * smooth;
+
+//         // ปรับความเร็วซ้ายและขวา
+//         double leftSpeed = currentSpeed;
+//         double rightSpeed = currentSpeed;
+
+//         // จำกัดความเร็ว
+//         if (leftSpeed < 0)
+//             leftSpeed = 0;
+
+//         if (rightSpeed > 127)
+//             rightSpeed = 127;
+
+//         // สั่งความเร็ว
+//         setVelocityDrivetrain(leftSpeed * pwdOfauto, rightSpeed);
+
+//         // สั่งถอยหลัง
+//         DrivetrainLeft.spin(reverse);
+//         DrivetrainRight.spin(reverse);
+
+//         wait(10, msec);
+//     }
+//     // exit loop
+//     // ============== ชิดคาน ================
+//     setVelocityDrivetrain(100, 100);
+//     DrivetrainLeft.spin(reverse);
+//     DrivetrainRight.spin(reverse);
+//     int leftStoppedCount = 0;
+//     int rightStoppedCount = 0;
+//     wait(0.2, sec);
+//     while (leftStoppedCount < 2 ||
+//            rightStoppedCount < 2)
+//     {
+//         wait(20, msec);
+
+//         if (leftStoppedCount < 2)
+//         {
+//             if (fabs(DrivetrainLeft.velocity(pct)) <= 1)
+//                 ++leftStoppedCount;
+//             else
+//                 leftStoppedCount = 0;
+
+//             if (leftStoppedCount == 2)
+//             {
+//                 DrivetrainLeft.setStopping(brake);
+//                 DrivetrainLeft.stop();
+//             }
+//         }
+
+//         if (rightStoppedCount < 2)
+//         {
+//             if (fabs(DrivetrainRight.velocity(pct)) <= 1)
+//                 ++rightStoppedCount;
+//             else
+//                 rightStoppedCount = 0;
+
+//             if (rightStoppedCount == 2)
+//             {
+//                 DrivetrainRight.setStopping(brake);
+//                 DrivetrainRight.stop();
+//             }
+//         }
+//     }
+//     // setVelocityDrivetrain(100, 100);
+//     // DrivetrainLeft.spin(reverse);
+//     // DrivetrainRight.spin(reverse);
+//     // ============== shoot ===================
+//     Shootf();
+//     // ============== endshoot ====================
+//     setVelocityDrivetrain(100, 100);
 //     DrivetrainLeft.spin(forward);
 //     DrivetrainRight.spin(forward);
 //     wait(0.2, sec);
-//     while (disfrontMM > 140)
-//     {
-//         wait(5, msec);
-//     }
-//     GrabNow();
-//     wait(0.1, sec);
-//     setVelocityDrivetrain(30, 40);
+//     setVelocityDrivetrain(100, 100);
 //     DrivetrainLeft.spin(reverse);
-//     DrivetrainRight.spin(reverse);
+//     DrivetrainRight.spin(forward);
 //     wait(0.1, sec);
-//     goShoot();
-//     shoot_Now = false;
-//     LED.setColor(black);
-//     DrivetrainLeft.setMaxTorque(100, pct);
-//     DrivetrainRight.setMaxTorque(100, pct);
+//     // Stop_And_SetStop_Drivetrain(brake);
 //     Stop_And_SetStop_Drivetrain(coast);
-//     Drive = true;
+//     LED.setColor(black);
+//     // ============== end ==================
 // }
 
 void shootAutoNOpp()
 {
-    const double takeoverMM = 315.0;
-    const double slowMM = 268.0;
+
+    /* code */
+
+    const double takeoverMM = 325.0;
+    const double slowMM = 265.0;
     // const double grabMM = 200.0;
     const double fastSpeed = 20.0;
     // const double grabSpeed = 24.5;
@@ -248,10 +417,10 @@ void shootAutoNOpp()
     GrabNow();
     // wait(100, msec);
     Stop_And_SetStop_Drivetrain(brake);
-    setVelocityDrivetrain(0, 50);
-    // DrivetrainLeft.spin(reverse);
+    setVelocityDrivetrain(80, 100);
+    DrivetrainLeft.spin(reverse);
     DrivetrainRight.spin(reverse);
-    wait(100, msec);
+    wait(250, msec);
 
     goShoot();
 
@@ -260,8 +429,102 @@ void shootAutoNOpp()
     DrivetrainLeft.setMaxTorque(100, pct);
     DrivetrainRight.setMaxTorque(100, pct);
     // Stop_And_SetStop_Drivetrain(coast);
+
     Drive = true;
 }
+
+// void shootAutoNOpp()
+// {
+//     Drive = false;
+//     wait(70, msec); // ลูปขับมือทำงานทุก 10 ms
+//     Stop_And_SetStop_Drivetrain(coast);
+//     // wait(80, msec);
+//     setVelocityDrivetrain(100, 100);
+//     DrivetrainLeft.spin(forward);
+//     DrivetrainRight.spin(forward);
+//     wait(0.2, sec);
+//     setVelocityDrivetrain(100, 100);
+//     DrivetrainLeft.spin(reverse);
+//     DrivetrainRight.spin(forward);
+//     wait(0.1, sec);
+//     for (int i = 0; i < 8; i++)
+//     {
+//         /* code */
+//         DrivetrainLeft.setMaxTorque(100, pct);
+//         DrivetrainRight.setMaxTorque(100, pct);
+//         setVelocityDrivetrain(100, 100);
+//         DrivetrainLeft.spin(forward);
+//         DrivetrainRight.spin(forward);
+
+//         const double takeoverMM = 325.0;
+//         const double slowMM = 300.0;
+//         // const double grabMM = 200.0;
+//         const double fastSpeed = 20.0;
+//         // const double grabSpeed = 24.5;
+
+//         LED.setColor(blue);
+//         shoot_Now = true;
+
+//         // คนขับพาหุ่นเข้ามาจนถึงระยะที่ระบบออโต้รับช่วง
+//         while (disfrontMM > takeoverMM)
+//         {
+//             wait(5, msec);
+//         }
+
+//         LED.setColor(red);
+//         // Drive = false;
+//         // wait(70, msec); // ลูปขับมือทำงานทุก 10 ms
+//         // Stop_And_SetStop_Drivetrain(coast);
+//         // wait(80, msec);
+
+//         DrivetrainLeft.setMaxTorque(100, pct);
+//         DrivetrainRight.setMaxTorque(100, pct);
+
+//         // เร่งเฉพาะตอนที่ยังอยู่ห่างจากลูก
+//         if (disfrontMM > slowMM)
+//         {
+//             setVelocityDrivetrain(fastSpeed, fastSpeed);
+//             DrivetrainLeft.spin(forward);
+//             DrivetrainRight.spin(forward);
+
+//             while (disfrontMM > slowMM)
+//             {
+//                 wait(4, msec);
+//             }
+//             LED.setColor(green);
+//         }
+
+//         // // เข้าช่วงจับด้วยความเร็วเดิม
+//         // if (disfrontMM > grabMM)
+//         // {
+//         //     setVelocityDrivetrain(grabSpeed, grabSpeed);
+//         //     DrivetrainLeft.spin(forward);
+//         //     DrivetrainRight.spin(forward);
+
+//         //     while (disfrontMM > grabMM)
+//         //     {
+//         //         wait(3, msec);
+//         //     }
+//         //     LED.setColor(purple);
+//         // }
+//         DrivetrainLeft.setMaxTorque(100, pct);
+//         DrivetrainRight.setMaxTorque(100, pct);
+//         GrabNow();
+//         // wait(500, msec);
+//         Stop_And_SetStop_Drivetrain(brake);
+//         setVelocityDrivetrain(100, 100);
+//         DrivetrainLeft.spin(forward);
+//         DrivetrainRight.spin(reverse);
+//         wait(200, msec);
+//         // Stop_And_SetStop_Drivetrain(brake);
+//         goShoot2();
+
+//         shoot_Now = false;
+//         LED.setColor(black);
+//         // Stop_And_SetStop_Drivetrain(coast);
+//     }
+//     Drive = true;
+// }
 
 int distanceDisFront()
 {

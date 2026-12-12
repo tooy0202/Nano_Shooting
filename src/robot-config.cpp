@@ -51,16 +51,3 @@ void vexcodeInit()
 {
     initializeRandomSeed();
 }
-
-void setVelocityDrivetrain(double D_left, double D_right){
-    DrivetrainLeft.setVelocity(D_left, pct);
-    DrivetrainRight.setVelocity(D_right, pct);
-}
-
-void Stop_And_SetStop_Drivetrain(vex::brakeType mode)
-{
-    DrivetrainLeft.setStopping(mode);
-    DrivetrainRight.setStopping(mode);
-    DrivetrainLeft.stop();
-    DrivetrainRight.stop();
-}

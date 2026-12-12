@@ -23,7 +23,7 @@ void Grab()
         // wait
     }
     int WaitTime = 0;
-    while (fabs(Arm.velocity(pct)) > 5 && WaitTime <= 240)
+    while (fabs(Arm.velocity(pct)) > 5 && WaitTime <= 250)
     {
         // wait
         WaitTime += 10;
