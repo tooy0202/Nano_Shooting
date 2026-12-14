@@ -37,6 +37,7 @@ int main()
 
     // ============= start robot ================
     // setup
+    hand.retract(cylinder2);
     hand.pumpOn();
     DrivetrainLeft.setMaxTorque(100, pct);
     DrivetrainRight.setMaxTorque(100, pct);
