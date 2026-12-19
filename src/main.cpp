@@ -20,7 +20,7 @@ int TimeLimit()
     {
         if (ff)
         {
-            if (Brain.Timer.value() > 60.5)
+            if (Brain.Timer.value() > 999999999999)
             {
                 Brain.programStop();
             }
@@ -57,7 +57,7 @@ int main()
     shoot.setVelocity(127, pct);
     shoot.setMaxTorque(127, pct);
     shoot.spin(forward);
-    wait(0.2,sec);
+    wait(0.2, sec);
     reload_Now = true;
     wait(1, seconds);
     Arm.spin(reverse);
@@ -70,14 +70,18 @@ int main()
     // event Button
     Controller.ButtonFUp.pressed(GrabNow);
     Controller.ButtonEDown.pressed(Shootf);
-    Controller.ButtonRUp.pressed(goShoot);
+    // Controller.ButtonRUp.pressed(goShoot);
     Controller.ButtonLUp.pressed(Start);
-    Controller.ButtonRDown.pressed(shootAutoNOpp);
-
+    // Controller.ButtonRDown.pressed(shootAutoNOpp);
+    // Controller.ButtonLDown.pressed(turn_auto);
+    Controller.ButtonLDown.pressed(RequestTurnAuto);
+    Controller.ButtonRUp.pressed(RequestGoShoot);
+    Controller.ButtonRDown.pressed(RequestShootAutoNOpp);
     // task
     vex::task driveTask(drive);
     vex::task reloadAuto(AutoReload);
     vex::task Grab(AutoGrab);
     vex::task timeLimit(TimeLimit);
     vex::task disfront(distanceDisFront);
+    vex::task autoActionTask(AutoActionTask);
 }

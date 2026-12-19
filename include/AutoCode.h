@@ -9,6 +9,12 @@ void shootAutoNOpp();
 int distanceDisFront();
 int AutoReload();
 int AutoGrab();
+void turn_auto();
+
+void RequestShootAutoNOpp();
+void RequestGoShoot();
+void RequestTurnAuto();
+int AutoActionTask();
 
 extern bool ff; 
 extern bool reload_Now, grab_Now;

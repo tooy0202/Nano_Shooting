@@ -52,7 +52,7 @@ int drive()
                 DrivetrainRight.stop();
             }
         }
-        task::sleep(10);
+        task::sleep(5);
     }
 
     return 0;
