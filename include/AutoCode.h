@@ -10,7 +10,7 @@ int distanceDisFront();
 int AutoReload();
 int AutoGrab();
 void turn_auto();
-
+void L4();
 void RequestShootAutoNOpp();
 void RequestGoShoot();
 void RequestTurnAuto();

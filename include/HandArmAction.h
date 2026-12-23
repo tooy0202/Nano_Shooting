@@ -2,3 +2,5 @@
 
 void Grab();
 void GrabNow();
+
+extern int WaitTimeDef;

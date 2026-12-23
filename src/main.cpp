@@ -20,7 +20,7 @@ int TimeLimit()
     {
         if (ff)
         {
-            if (Brain.Timer.value() > 999999999999)
+            if (Brain.Timer.value() > 999)
             {
                 Brain.programStop();
             }
@@ -60,6 +60,7 @@ int main()
     wait(0.2, sec);
     reload_Now = true;
     wait(1, seconds);
+    shoot.stop(coast);
     Arm.spin(reverse);
     wait(0.5, seconds);
     Arm.stop(brake);
@@ -77,6 +78,7 @@ int main()
     Controller.ButtonLDown.pressed(RequestTurnAuto);
     Controller.ButtonRUp.pressed(RequestGoShoot);
     Controller.ButtonRDown.pressed(RequestShootAutoNOpp);
+    // Controller.ButtonEUp.pressed(L4);
     // task
     vex::task driveTask(drive);
     vex::task reloadAuto(AutoReload);
