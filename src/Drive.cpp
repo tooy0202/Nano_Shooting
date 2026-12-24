@@ -19,24 +19,38 @@ int drive()
             // =========================
             // AxisA + AxisB : ขับปกติ
             // =========================
-            PowerTurn = ((Controller.AxisB.position() *
-                          Controller.AxisB.position()) *
-                         (Controller.AxisB.position() * 0.0001)) *
-                        MaxTurn;
+            const int forwardStick = Controller.AxisA.position();
+            const int turnStick = Controller.AxisB.position();
 
-            double speedLeft =
-                (((Controller.AxisA.position() *
-                   Controller.AxisA.position()) *
-                  (Controller.AxisA.position() * 0.0001)) +
-                 PowerTurn) *
-                Maxspeed;
+            // ยิ่งดันเดินหน้าหรือถอยแรง ยิ่งลดแรงเลี้ยว
+            const double turnLimit = 1.0 - 0.35 * (abs(forwardStick) / 100.0);
 
-            double speedRight =
-                (((Controller.AxisA.position() *
-                   Controller.AxisA.position()) *
-                  (Controller.AxisA.position() * 0.0001)) -
-                 PowerTurn) *
-                Maxspeed;
+            PowerTurn = (turnStick * turnStick * turnStick * 0.0001) * MaxTurn * turnLimit;
+
+            const double forwardPower =
+                0.75 * (forwardStick * forwardStick * forwardStick * 0.0001) + 0.25 * forwardStick;
+
+            double speedLeft = (forwardPower + PowerTurn) * Maxspeed;
+            double speedRight = (forwardPower - PowerTurn) * Maxspeed;
+
+            // PowerTurn = ((Controller.AxisB.position() *
+            //               Controller.AxisB.position()) *
+            //              (Controller.AxisB.position() * 0.0001)) *
+            //             MaxTurn;
+
+            // double speedLeft =
+            //     (((Controller.AxisA.position() *
+            //        Controller.AxisA.position()) *
+            //       (Controller.AxisA.position() * 0.0001)) +
+            //      PowerTurn) *
+            //     Maxspeed;
+
+            // double speedRight =
+            //     (((Controller.AxisA.position() *
+            //        Controller.AxisA.position()) *
+            //       (Controller.AxisA.position() * 0.0001)) -
+            //      PowerTurn) *
+            //     Maxspeed;
 
             if (abs(Controller.AxisA.position()) >= 5 ||
                 abs(Controller.AxisB.position()) >= 5)

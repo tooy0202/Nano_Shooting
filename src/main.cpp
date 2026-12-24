@@ -78,7 +78,7 @@ int main()
     Controller.ButtonLDown.pressed(RequestTurnAuto);
     Controller.ButtonRUp.pressed(RequestGoShoot);
     Controller.ButtonRDown.pressed(RequestShootAutoNOpp);
-    // Controller.ButtonEUp.pressed(L4);
+    Controller.ButtonEUp.pressed(ShootFar);
     // task
     vex::task driveTask(drive);
     vex::task reloadAuto(AutoReload);
