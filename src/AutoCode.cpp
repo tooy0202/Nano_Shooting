@@ -85,7 +85,7 @@ void turn_auto()
             DrivetrainRight.spin(reverse);
             wait(150, msec);
         }
-        else
+        else if(turn_num == 2)
         {
             DrivetrainLeft.setVelocity(100, pct);
             DrivetrainRight.setVelocity(100, pct);
@@ -281,12 +281,14 @@ void goShoot()
         }
         timeOut += 20;
     }
-    if (countBBinload % 2 == 0)
-    {
-        DrivetrainRight.setVelocity(40, pct);
-        DrivetrainRight.spin(forward);
-    }
-    countBBinload = countBBinload + 1;
+    //====
+    // if (countBBinload % 2 == 0)
+    // {
+    //     DrivetrainRight.setVelocity(40, pct);
+    //     DrivetrainRight.spin(forward);
+    // }
+    // countBBinload = countBBinload + 1;
+    //=====
     // setVelocityDrivetrain(100, 100);
     // DrivetrainLeft.spin(reverse);
     // DrivetrainRight.spin(reverse);
@@ -479,7 +481,7 @@ void shootAutoNOpp()
     /* code */
 
     const double takeoverMM = 325.0;
-    const double slowMM = 262.0;
+    const double slowMM = 256.0;
     // const double grabMM = 200.0;
     const double fastSpeed = 30.0;
     // const double grabSpeed = 24.5;
