@@ -4,6 +4,8 @@
 #include "Drive.h"
 #include "AutoCode.h"
 
+int WaitTimeDef = 250;
+
 using namespace vex;
 
 void GrabNow(){
@@ -18,12 +20,12 @@ void Grab()
     wait(0.1, seconds);
     Arm.spin(reverse);
     wait(0.2, seconds);
-    while (fabs(Arm.position(degrees)) < 150)
+    while (fabs(Arm.position(degrees)) < 160)
     {
         // wait
     }
     int WaitTime = 0;
-    while (fabs(Arm.velocity(pct)) > 5 && WaitTime <= 250)
+    while (fabs(Arm.velocity(pct)) > 5 && WaitTime <= WaitTimeDef)
     {
         // wait
         WaitTime += 10;
@@ -31,7 +33,7 @@ void Grab()
     }
     //Arm.stop(coast);
     hand.retract(cylinder1);
-    wait(0.2, seconds);
+    wait(0.25, seconds);
     Arm.spin(forward);
     wait(0.2, seconds);
     // while (fabs(Arm.position(degrees)) < 20)
